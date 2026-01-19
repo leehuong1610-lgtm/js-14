@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vang: #ffde59;
+            --trang: #ffffff;
+            --den: #000000;
+            --do: #ff3131;
+            --xanh: #004aad;
+            --tim: #a855f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Bungee', cursive;
+            background-color: var(--vang);
+            color: var(--den);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        #man_cho {
+            background: var(--trang);
+            padding: 2.5rem;
+            border: 5px solid var(--den);
+            box-shadow: 12px 12px 0px var(--den);
+            transform: rotate(-1.5deg);
+            max-width: 500px;
+        }
+
+        #man_cho h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        #ket_qua {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .tieu-de-chinh {
+            font-size: clamp(1.2rem, 8vw, 2.5rem);
+            color: var(--xanh);
+            background: #fff;
+            padding: 0.7rem 1.5rem;
+            border: 5px solid var(--den);
+            box-shadow: 10px 10px 0px var(--den);
+            margin-bottom: 2rem;
+            transform: rotate(1deg);
+        }
+
+        .khu-vuc-thong-so {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .khu-vuc-thong-so { grid-template-columns: 1fr; }
+        }
+
+        .the_card {
+            background: #fff;
+            padding: 1.5rem 0.5rem;
+            border: 4px solid var(--den);
+            box-shadow: 8px 8px 0px var(--den);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 180px;
+            justify-content: center;
+        }
+
+        .nhan {
+            font-size: 0.7rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .gia-tri {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .so-to {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--do);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="man_cho">
+        <h2>NHẤN PHÍM BẤT KỲ</h2>
+        <p>Thông tin kỹ thuật của phím sẽ hiện ra ngay lập tức!</p>
+    </div>
+
+    <div id="ket_qua">
+        <h1 class="tieu-de-chinh">THÔNG TIN BÀN PHÍM</h1>
+        
+        <div class="khu-vuc-thong-so">
+            
+            <div class="the_card">
+                <span class="nhan">Event.key</span>
+                <div id="out-key" class="gia-tri so-to">--</div>
+            </div>
+
+            <div class="the_card">
+                <span class="nhan">Event.keyCode</span>
+                <div id="out-keycode" class="gia-tri so-to">--</div>
+            </div>
+
+            <div class="the_card">
+                <span class="nhan">Event.code</span>
+                <div id="out-code" class="gia-tri so-to">--</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onkeydown = function(su_kien) {
+            
+            document.getElementById('man_cho').style.display = 'none';
+            document.getElementById('ket_qua').style.display = 'flex';
+
+            let tenPhim = su_kien.key;
+            let maSo = su_kien.keyCode;
+            let viTri = su_kien.code;
+
+            if (tenPhim == ' ') {
+                tenPhim = 'Space';
+            }
+
+            document.getElementById('out-key').innerText = tenPhim;
+            document.getElementById('out-keycode').innerText = maSo;
+            document.getElementById('out-code').innerText = viTri;
+        };
+    </script>
+</body>
+</html>
